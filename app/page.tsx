@@ -1,65 +1,119 @@
-import Image from "next/image";
+import Link from "next/link";
+import { products, categories } from "@/data/products";
+import Navbar from "@/components/Navbar";
+import ProductCard from "@/components/ProductCard";
+import Footer from "@/components/Footer";
 
 export default function Home() {
+  const featured = products.slice(0, 4);
+  const onSale = products.filter((p) => p.badge === "Sale");
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+    <>
+      <Navbar />
+      <main className="pt-16">
+        {/* Hero */}
+        <section className="bg-gray-50 px-4 py-20 sm:px-6">
+          <div className="mx-auto max-w-7xl">
+            <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
+              <div>
+                <span className="inline-block rounded-full bg-gray-900 px-4 py-1.5 text-xs font-semibold text-white mb-6">
+                  Free shipping on orders over $50
+                </span>
+                <h1 className="text-5xl font-bold leading-tight text-gray-900 sm:text-6xl">
+                  Shop the{" "}
+                  <span className="relative inline-block">
+                    <span className="relative z-10">latest</span>
+                    <span className="absolute bottom-1 left-0 right-0 h-3 bg-yellow-300 -z-0" />
+                  </span>{" "}
+                  trends
+                </h1>
+                <p className="mt-6 text-lg text-gray-600">
+                  Discover our curated collection of premium products. Quality you can trust, prices you will love.
+                </p>
+                <div className="mt-8 flex flex-wrap gap-4">
+                  <Link href="/products" className="inline-flex h-12 items-center justify-center rounded-full bg-gray-900 px-8 text-sm font-semibold text-white transition-colors hover:bg-gray-700">
+                    Shop now →
+                  </Link>
+                  <Link href="/products" className="inline-flex h-12 items-center justify-center rounded-full border border-gray-300 px-8 text-sm font-semibold text-gray-700 transition-colors hover:border-gray-400">
+                    Browse categories
+                  </Link>
+                </div>
+                <div className="mt-10 flex gap-8">
+                  {[["10k+", "Happy customers"], ["500+", "Products"], ["4.9", "Average rating"]].map(([num, label]) => (
+                    <div key={label}>
+                      <p className="text-2xl font-bold text-gray-900">{num}</p>
+                      <p className="text-sm text-gray-500">{label}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div className="relative h-96 lg:h-[500px] rounded-3xl overflow-hidden bg-gray-200">
+                <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&q=80" alt="Shop hero" className="h-full w-full object-cover" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Categories */}
+        <section className="px-4 py-16 sm:px-6">
+          <div className="mx-auto max-w-7xl">
+            <h2 className="text-2xl font-bold text-gray-900 mb-8">Shop by Category</h2>
+            <div className="flex flex-wrap gap-3">
+              {categories.filter(c => c !== "All").map((category) => (
+                <Link key={category} href={`/products?category=${category}`} className="rounded-full border border-gray-200 px-5 py-2.5 text-sm font-medium text-gray-700 transition-colors hover:border-gray-900 hover:bg-gray-900 hover:text-white">
+                  {category}
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Featured products */}
+        <section className="bg-gray-50 px-4 py-16 sm:px-6">
+          <div className="mx-auto max-w-7xl">
+            <div className="flex items-center justify-between mb-8">
+              <h2 className="text-2xl font-bold text-gray-900">Featured Products</h2>
+              <Link href="/products" className="text-sm font-medium text-gray-600 hover:text-gray-900 underline">View all</Link>
+            </div>
+            <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+              {featured.map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Sale banner */}
+        <section className="px-4 py-16 sm:px-6">
+          <div className="mx-auto max-w-7xl">
+            <div className="rounded-3xl bg-gray-900 px-8 py-12 text-center text-white">
+              <p className="text-sm font-semibold uppercase tracking-widest text-yellow-400 mb-3">Limited time</p>
+              <h2 className="text-3xl font-bold sm:text-4xl">Up to 40% off selected items</h2>
+              <p className="mt-3 text-gray-400">Don&apos;t miss out on our best deals of the season</p>
+              <Link href="/products" className="mt-8 inline-flex h-12 items-center justify-center rounded-full bg-white px-8 text-sm font-semibold text-gray-900 transition-colors hover:bg-gray-100">
+                Shop the sale →
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* On sale products */}
+        <section className="bg-gray-50 px-4 py-16 sm:px-6">
+          <div className="mx-auto max-w-7xl">
+            <div className="flex items-center justify-between mb-8">
+              <h2 className="text-2xl font-bold text-gray-900">On Sale</h2>
+              <Link href="/products" className="text-sm font-medium text-gray-600 hover:text-gray-900 underline">View all</Link>
+            </div>
+            <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+              {onSale.map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
+          </div>
+        </section>
       </main>
-    </div>
+      <Footer />
+    </>
   );
 }
